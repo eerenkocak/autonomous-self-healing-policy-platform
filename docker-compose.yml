@@ -8,7 +8,7 @@ services:
     networks:
       - sre-platform-net
 
-  sre-remediator:
+   sre-remediator:
     build: ./remediator
     container_name: autonomous-sre-remediator
     restart: unless-stopped
@@ -16,6 +16,7 @@ services:
       - TARGET_URL=http://critical-api:80
       - TARGET_CONTAINER=critical-payment-api
       - CHECK_INTERVAL=5
+      - MAX_RETRIES=3
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./incidents:/app/incidents
