@@ -1,10 +1,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: insecure-unbounded-app
+  name: insecure-payment-api
+  labels:
+    app: payment-api
 spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment-api
   template:
+    metadata:
+      labels:
+        app: payment-api
     spec:
       containers:
-        - name: legacy-api
+        - name: payment-api
+          # Violation 1: Uses mutable ':latest' tag
           image: nginx:latest
+          ports:
+            - containerPort: 80
+          # Violation 2: Missing securityContext.runAsNonRoot: true
+          # Violation 3: Missing resources.limits.memory
