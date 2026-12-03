@@ -38,10 +38,10 @@ This repository demonstrates an enterprise **Platform Engineering & Site Reliabi
 #### 1. Validate Policy-as-Code Guardrails (OPA)
 ```bash
 # Test non-compliant manifest (Expected: Violation warnings)
-opa eval -d policies/k8s_guardrails.rego -i samples/bad-deployment.yaml "data"
+opa eval -d policies/k8s_guardrails.rego -i samples/bad-deployment.yaml "data.kubernetes.admission.deny"
 
 # Test hardened manifest (Expected: Empty/Pass)
-opa eval -d policies/k8s_guardrails.rego -i samples/good-deployment.yaml "data"
+opa eval -d policies/k8s_guardrails.rego -i samples/good-deployment.yaml "data.kubernetes.admission.deny"
 ```
 
 #### 2. Spin Up the Self-Healing Stack
@@ -101,10 +101,10 @@ Bu depo; **Policy-as-Code Yönetişimi (Open Policy Agent - Rego v1)**, **Kaos M
 #### 1. Policy-as-Code Kurallarını Test Etme (OPA)
 ```bash
 # Kurallara uymayan manifest testi (Beklenen: İhlal uyarıları)
-opa eval -d policies/k8s_guardrails.rego -i samples/bad-deployment.yaml "data"
+opa eval -d policies/k8s_guardrails.rego -i samples/bad-deployment.yaml "data.kubernetes.admission.deny"
 
 # Güvenlik ve kaynak limitleri tanımlı manifest testi (Beklenen: Onay)
-opa eval -d policies/k8s_guardrails.rego -i samples/good-deployment.yaml "data"
+opa eval -d policies/k8s_guardrails.rego -i samples/good-deployment.yaml "data.kubernetes.admission.deny"
 ```
 
 #### 2. Self-Healing Altyapısını Ayağa Kaldırma
